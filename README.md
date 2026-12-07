@@ -109,7 +109,7 @@ O pipeline é genérico. O que é de cada projeto mora no repo do projeto, gerad
 - `docs/telas/` — decisões de tela, uma tela por arquivo, e o mapa tela → rotas e componentes em `docs/telas/README.md`. Fonte da verdade da tela, acima do protótipo e do código. O `setup-project` cria o README; o `/close-prototype` grava as decisões; o `implementer` mantém o mapa e marca o que aplicou.
 - `CLAUDE.md` com `@AGENTS.md` — só quando a ferramenta não lê `AGENTS.md` sozinha (ex: Claude Code). Criado pelo `setup-project`.
 - `docs/agents/review-rules-projeto.md` — critérios de review da stack ou do design system, caminhos extras de risco do PR, e achado do revisor que se repetiu. O `setup-project` cria o arquivo em todo projeto. O revisor lê os critérios junto com os universais. A lista padrão de risco (migração, auth, cobrança, CI, deploy) mora na skill `implement` e não se rebaixa daqui.
-- `.github/pull_request_template.md` — as seções em que o dono decide o merge: Como foi testado, Risco, Como desfazer.
+- `.github/pull_request_template.md` — as seções em que o dono decide o merge: Como foi testado, Risco, Como desfazer. Se o PR cria ou altera workflow, script de infra ou job agendado, "Como foi testado" leva o link do run verde na própria branch (ou a explicação de por que não rodou). PR `risk:alto` só pede merge depois de `/code-review` numa sessão nova do Claude Code, em contexto limpo.
 - `.github/workflows/ci.yml` — em todo PR, os gates de `## Commands` (exceto `clean`) e, em projeto Node, `npm audit --audit-level=high`.
 
 ## Quando um bug chega na main
