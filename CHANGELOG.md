@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.1 — 2026-12-07
+
+Mudança de documentação, sem subir versão maior. Duas regras no `/implement` e no checklist de PR, para o PR só pedir merge quando o que a CI habitual não cobre tiver evidência e quando o risco alto tiver revisão independente.
+
+- **Workflow, script de infra ou job agendado na própria branch.** Se o PR cria ou altera um desses caminhos, o `/implement` executa o workflow na branch (por `workflow_dispatch` ou gatilho de PR) e anexa o link do run verde no PR antes de pedir o merge. Se não for possível rodar, explica no PR.
+- **`/code-review` em PR `risk:alto`.** Antes do merge, uma sessão nova do Claude Code, em contexto limpo, roda `/code-review`. Essa sessão não substitui a review das unidades nem a passada de segurança. Os achados vão num comentário no PR; as correções, na sessão do `/implement` ou numa sessão nova do Claude Code.
+- **Template de PR e README.** O checklist em "Como foi testado" e em "Achados do revisor" passa a pedir o run verde e o comentário do `/code-review`, quando couber.
+
 ## 0.12.0 — 2026-11-20
 
 A revisão passa a achar a falha antes, em vez de descartá-la. No #129 e no #176 (maluall-app), o revisor independente viu as falhas e as marcou como NIT, ou elas estavam fora do diff.

@@ -511,7 +511,7 @@ Um bullet de extensão é um prefixo de caminho (`services/payments/`) ou um nom
 
 ## Parte 7 — CI, template de PR e rótulos de risco
 
-O PR que o `implement` abre tem que chegar com três respostas que o dono lê sem o diff: como foi testado, qual é o risco, como desfazer. O template fixa as seções. A CI roda os gates num checkout limpo, fora da máquina de quem implementou. Os rótulos `risk:*` são o que a lista de PRs mostra.
+O PR que o `implement` abre tem que chegar com três respostas que o dono lê sem o diff: como foi testado, qual é o risco, como desfazer. O template fixa as seções. PR que cria ou altera workflow de CI, script de infra ou job agendado só pede merge com o link do run verde desse workflow na própria branch (ou a explicação no PR, se não foi possível rodar). PR `risk:alto` só pede merge depois de um `/code-review` numa sessão nova do Claude Code, em contexto limpo; os achados vão num comentário, e as correções na sessão do `/implement` ou numa sessão nova. A CI roda os gates num checkout limpo, fora da máquina de quem implementou. Os rótulos `risk:*` são o que a lista de PRs mostra.
 
 Nada disso é vocabulário de triagem. `risk:alto`, `risk:medio` e `risk:baixo` não entram na tabela de estados da Parte 1, não são exclusivos com `in-progress` e não vão no campo `**Status:**` do markdown local. São rótulo de PR.
 
@@ -536,7 +536,7 @@ Grave `.github/pull_request_template.md` com estas seções, nesta ordem. O `imp
 
 ## Como foi testado
 
-<!-- Gates de ## Commands, colados label por label. O que não rodou fica "não reportado". -->
+<!-- Gates de ## Commands, colados label por label. O que não rodou fica "não reportado". Se o PR cria ou altera workflow de CI, script de infra ou job agendado: o link do run verde desse workflow na própria branch, ou a explicação de por que não rodou. -->
 
 ## Risco
 
@@ -548,7 +548,7 @@ Grave `.github/pull_request_template.md` com estas seções, nesta ordem. O `imp
 
 ## Achados do revisor
 
-<!-- Cada achado com a resposta: corrigido, ou recusado com motivo. Apague a seção se não houver. -->
+<!-- Cada achado com a resposta: corrigido, ou recusado com motivo. Em risk:alto, inclui o comentário do /code-review da sessão nova, em contexto limpo. Apague a seção se não houver. -->
 
 ## Ficou de fora
 

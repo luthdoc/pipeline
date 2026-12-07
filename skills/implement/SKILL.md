@@ -417,7 +417,7 @@ Abra com `gh pr create --draft --base main --title "[título da unidade]" --body
 
 - **`Closes #N`** — da SPEC (o pai, quando a unidade é ticket), ou da issue sem pai e sem tickets. Os tickets já estão fechados; liste-os em "O que entrou", não em `Closes`. A palavra-chave é **literal em inglês**: o GitHub só reconhece `close/closes/closed`, `fix/fixes/fixed`, `resolve/resolves/resolved`. Traduzir (`Fecha #27`) **falha em silêncio** — a linha é ignorada, o PR merga e as issues ficam abertas com o código na `main`. Já aconteceu. O resto do corpo continua em português. Omitir só sem tracker, que não tem issue.
 - **`## O que entrou`** — a lista de unidades implementadas, ou a descrição do que foi acordado no grill
-- **`## Como foi testado`** — o bloco `Checks` do retorno do `implementer`, **colado**, label por label, uma subseção por unidade quando houver mais de uma; `não reportado` para o que não veio. É o bloco que antes se chamava "Gates finais".
+- **`## Como foi testado`** — o bloco `Checks` do retorno do `implementer`, **colado**, label por label, uma subseção por unidade quando houver mais de uma; `não reportado` para o que não veio. É o bloco que antes se chamava "Gates finais". Se o PR cria ou altera workflow de CI, script de infra ou job agendado, inclua também o link do run verde desse workflow na própria branch, ou a explicação de por que não foi possível rodá-lo (ver "Antes de pedir o merge").
 - **`## Risco`** — a linha calculada em "Risco do PR", com o motivo. Sem esta seção o PR não abre: a frase não fica só no chat.
 - **`## Como desfazer`** — em todo PR, não só quando há migração. Três linhas, curtas:
   - Ainda em draft: fechar o PR sem mergear. Nada entrou na `main`.
@@ -432,7 +432,21 @@ Abra com `gh pr create --draft --base main --title "[título da unidade]" --body
 - **Aplicação em produção** — se o diff traz migração, os arquivos e o estado: "aguardando autorização" ou "sem meio de aplicar" (ver "Aplicar em produção"). Esta seção não substitui `## Como desfazer` nem a pergunta formal.
 - a linha de atribuição que a sua ferramenta usa em PRs, se ela tiver uma
 
-**Não faça merge.** O PR sai em draft e a decisão de merge é do usuário.
+**Não faça merge.** O PR sai em draft e a decisão de merge é do usuário. Ele só fica pronto para pedir o merge depois das regras em "Antes de pedir o merge".
+
+---
+
+## Antes de pedir o merge
+
+O PR pode já estar aberto em draft. Ele só fica pronto para pedir o merge quando as regras abaixo, quando couberem, estiverem cumpridas.
+
+### Workflow, script de infra ou job agendado
+
+Se o PR cria ou altera um workflow de CI, um script de infra ou um job agendado, a CI habitual do PR pode não exercer esse caminho. Antes de pedir o merge, execute esse workflow na **própria branch** — por `workflow_dispatch` ou por um gatilho de PR que de fato rode o job novo ou alterado — e anexe no PR o link do run verde, em comentário ou em `## Como foi testado`. Se não for possível rodá-lo na branch, explique no PR o motivo e o que ficou sem evidência.
+
+### `/code-review` em PR `risk:alto`
+
+PR `risk:alto` passa por `/code-review` numa sessão nova do Claude Code, em contexto limpo, antes do merge. Essa sessão não é a do `/implement` nem a passada de segurança do subagente: é outra sessão, sem o histórico de quem implementou. Essa revisão **não substitui** a review das unidades nem a passada de segurança. Os achados vão num comentário no PR. As correções entram na sessão do `/implement` ou numa sessão nova do Claude Code. Sem essa revisão, o PR não está pronto para pedir o merge.
 
 ---
 
@@ -491,7 +505,7 @@ O PR fica em draft esperando uma decisão humana, e quem decide é o dono do rep
 
 O bloco **Migrações** só entra quando o diff traz migração.
 
-Informe a URL do PR. Se a SPEC veio de um PRD, informe que a próxima SPEC pode rodar depois do merge.
+Informe a URL do PR. Se a SPEC veio de um PRD, informe que a próxima SPEC pode rodar depois do merge. Se o PR ainda não cumpriu "Antes de pedir o merge", diga o que falta e não peça o merge.
 
 ---
 
